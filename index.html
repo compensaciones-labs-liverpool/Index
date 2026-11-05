@@ -381,10 +381,14 @@
             <input type="text" class="form-control" id="nomMarca" name="nomMarca" required>
           </div>
           <div class="col-md-3 field-group">
+            <label class="form-label">No. Submarca <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <input type="text" class="form-control" id="numSubmarca" name="numSubmarca">
+          </div>
+          <div class="col-md-3 field-group">
             <label class="form-label">No. Sección</label>
             <input type="text" class="form-control" id="numSeccion" name="numSeccion" required>
           </div>
-          <div class="col-md-9 field-group">
+          <div class="col-md-6 field-group">
             <label class="form-label">Nombre de la Sección</label>
             <input type="text" class="form-control" id="nomSeccion" name="nomSeccion" required>
           </div>
@@ -943,6 +947,7 @@
         formData.append("nombreProveedor", document.getElementById("nomProveedor").value);
         formData.append("numMarca", document.getElementById("numMarca").value);
         formData.append("nombreMarca", document.getElementById("nomMarca").value);
+        formData.append("numSubmarca", document.getElementById("numSubmarca").value);
         formData.append("numSeccion", document.getElementById("numSeccion").value);
         formData.append("nombreSeccion", document.getElementById("nomSeccion").value);
         formData.append("nombreComprador", document.getElementById("nombreComprador").value);
