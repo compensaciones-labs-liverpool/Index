@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solicitud de Programas de Incentivos | Liverpool</title>
-  
+
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Fonts - Google Sans / Inter / Roboto -->
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Inter:wght@400;500;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
-  <!-- SheetJS para lectura/validación/generación de Excel en cliente -->
+  <!-- SheetJS para lectura/validación/modificación de Excel en cliente -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
@@ -27,22 +27,21 @@
       --radius-input: 8px;
     }
 
-    body { 
-      background-color: var(--color-bg-page); 
+    body {
+      background-color: var(--color-bg-page);
       padding-top: 40px;
       padding-bottom: 80px;
-      font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+      font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--color-text-main);
       -webkit-font-smoothing: antialiased;
     }
 
-    .form-container { 
-      max-width: 900px; 
-      margin: 0 auto; 
+    .form-container {
+      max-width: 920px;
+      margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Encabezado */
     .main-header {
       margin-bottom: 40px;
       text-align: left;
@@ -56,7 +55,7 @@
       margin-bottom: 20px;
       display: block;
     }
-    
+
     .main-title {
       font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-weight: 700;
@@ -72,7 +71,6 @@
       max-width: 760px;
     }
 
-    /* Notificación minimalista */
     .draft-restored-banner {
       display: inline-flex;
       align-items: center;
@@ -93,7 +91,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Secciones estilo Card */
     .step-section {
       background: var(--color-card-bg);
       border-radius: var(--radius-card);
@@ -118,7 +115,7 @@
       border-bottom: 1px solid var(--color-border);
     }
 
-    .step-title { 
+    .step-title {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--color-text-main);
@@ -141,7 +138,6 @@
       font-weight: 700;
     }
 
-    /* Inputs estilo Material Design */
     .form-control, .form-select {
       border-radius: var(--radius-input);
       border: 1px solid var(--color-border);
@@ -158,6 +154,11 @@
       outline: none;
     }
 
+    .form-control[readonly] {
+      background-color: #f1f3f4;
+      color: var(--color-text-main);
+    }
+
     .form-label {
       font-size: 0.875rem;
       font-weight: 500;
@@ -165,7 +166,81 @@
       margin-bottom: 6px;
     }
 
-    /* Botón de Ayuda estilo Chip */
+    .multi-input-box {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-input);
+      background-color: var(--color-input-bg);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .multi-input-box:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    }
+
+    .multi-input-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      min-width: 130px;
+      padding: 4px 6px;
+      font-size: 0.92rem;
+      background: transparent;
+    }
+
+    .chip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #e8f0fe;
+      color: #174ea6;
+      border: 1px solid #c2d7fa;
+      border-radius: 16px;
+      padding: 3px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .chip-item.chip-error {
+      background-color: #fce8e6;
+      color: #c5221f;
+      border-color: #f6aea9;
+    }
+
+    .chip-remove {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .btn-add-chip {
+      border-radius: 16px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .unit-toggle-group .btn {
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .unit-toggle-group .btn-check:checked + .btn-outline-primary {
+      background-color: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
     .btn-help-pill {
       display: inline-flex;
       align-items: center;
@@ -181,20 +256,19 @@
       transition: all 0.2s ease;
       outline: none;
     }
-    
+
     .btn-help-pill:hover {
       background-color: #4285F4;
       color: var(--color-accent);
       border-color: #4285F4;
     }
-    
+
     .btn-help-pill svg {
       fill: currentColor;
       width: 14px;
       height: 14px;
     }
 
-    /* Carga de Archivos Google Style */
     .upload-box {
       border: 2px dashed var(--color-border);
       background-color: #f8f9fa;
@@ -205,9 +279,9 @@
       transition: all 0.2s ease;
     }
 
-    .upload-box:hover {
+    .upload-box:hover, .upload-box.dragover {
       border-color: var(--color-primary);
-      background-color: rgba(26, 115, 232, 0.02);
+      background-color: rgba(26, 115, 232, 0.04);
     }
 
     .field-group {
@@ -216,9 +290,9 @@
       justify-content: flex-end;
     }
 
-    .btn-custom { 
-      background-color: var(--color-primary); 
-      color: white; 
+    .btn-custom {
+      background-color: var(--color-primary);
+      color: white;
       font-weight: 500;
       border-radius: 24px;
       padding: 12px 32px;
@@ -227,9 +301,9 @@
       transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-custom:hover { 
-      background-color: var(--color-primary-hover); 
-      color: white; 
+    .btn-custom:hover {
+      background-color: var(--color-primary-hover);
+      color: white;
       box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
 
@@ -253,7 +327,6 @@
       border-radius: var(--radius-input);
     }
 
-    /* Footer con Branding */
     .form-footer-bar {
       display: flex;
       align-items: center;
@@ -271,22 +344,10 @@
       gap: 4px;
     }
 
-    .footer-brand-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .footer-logo {
       max-height: 22px;
       width: auto;
       object-fit: contain;
-    }
-
-    .footer-labs-tag {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--color-text-main);
     }
 
     .footer-copyright {
@@ -298,14 +359,13 @@
 <body>
 
   <div class="form-container">
-    
+
     <!-- Header Principal -->
     <div class="main-header">
       <img src="https://compensaciones-labs-liverpool.github.io/Index/assets/liverpool_typologo.svg" alt="Liverpool" class="header-logo">
       <h1 class="main-title">Solicitud de Programa de Incentivos</h1>
       <p class="main-subtitle">Premia y reconoce el desempeño de los colaboradores motivándolos a cumplir sus metas y destacar en su trabajo.</p>
-      
-      <!-- Banner de notificación de borrador restaurado -->
+
       <div id="draftRestoredBanner" class="draft-restored-banner d-none">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
           <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
@@ -315,7 +375,7 @@
     </div>
 
     <form id="incentivosForm">
-      
+
       <!-- Sección 1 -->
       <div class="step-section" id="sec1">
         <div class="step-header">
@@ -355,7 +415,15 @@
             <span class="step-number">2</span>
             Clasificación y Comprador Responsable
           </h4>
+          <button type="button" class="btn-help-pill" onclick="abrirModalAyuda('modalAyudaSec2')">
+            <svg viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+              <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286zm1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94z"/>
+            </svg>
+            Guía de ayuda
+          </button>
         </div>
+
         <div class="row g-3">
           <div class="col-md-4 field-group">
             <label class="form-label">Origen del Proveedor</label>
@@ -365,33 +433,59 @@
             </select>
           </div>
           <div class="col-md-3 field-group">
-            <label class="form-label">No. Proveedor</label>
-            <input type="text" class="form-control" id="numProveedor" name="numProveedor" required>
+            <label class="form-label">Número de Proveedor <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <input type="text" class="form-control" id="numProveedor" name="numProveedor">
           </div>
           <div class="col-md-5 field-group">
-            <label class="form-label">Nombre del Proveedor</label>
-            <input type="text" class="form-control" id="nomProveedor" name="nomProveedor" required>
+            <label class="form-label">Nombre del Proveedor <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <input type="text" class="form-control" id="nomProveedor" name="nomProveedor">
           </div>
-          <div class="col-md-3 field-group">
-            <label class="form-label">No. Marca</label>
-            <input type="text" class="form-control" id="numMarca" name="numMarca" required>
+
+          <!-- Múltiples No. Marca (Opcional) -->
+          <div class="col-md-5 field-group">
+            <label class="form-label">Número de Marca(s) <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <div class="multi-input-box" id="boxNumMarca" onclick="document.getElementById('inputNumMarca').focus()">
+              <div id="chipsNumMarca" class="d-flex flex-wrap gap-1"></div>
+              <input type="text" id="inputNumMarca" placeholder="Ej. 120, 450">
+              <button type="button" class="btn btn-sm btn-outline-primary btn-add-chip" onclick="agregarChipDesdeInput('marca')">+ Agregar</button>
+            </div>
           </div>
-          <div class="col-md-9 field-group">
-            <label class="form-label">Nombre de la Marca Participante</label>
-            <input type="text" class="form-control" id="nomMarca" name="nomMarca" required>
+
+          <!-- Nombre de Marca(s) -->
+          <div class="col-md-7 field-group">
+            <label class="form-label">Nombre de la Marca Participante <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <input type="text" class="form-control" id="nomMarca" name="nomMarca" placeholder="Nombre de la(s) marca(s)">
           </div>
-          <div class="col-md-3 field-group">
-            <label class="form-label">No. Submarca <span class="text-muted font-normal ms-1">(Opcional)</span></label>
-            <input type="text" class="form-control" id="numSubmarca" name="numSubmarca">
+
+          <!-- Múltiples No. Submarca (Opcional) -->
+          <div class="col-md-5 field-group">
+            <label class="form-label">Número de Submarca(s) <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <div class="multi-input-box" id="boxNumSubmarca" onclick="document.getElementById('inputNumSubmarca').focus()">
+              <div id="chipsNumSubmarca" class="d-flex flex-wrap gap-1"></div>
+              <input type="text" id="inputNumSubmarca" placeholder="Ej. 01, 02">
+              <button type="button" class="btn btn-sm btn-outline-primary btn-add-chip" onclick="agregarChipDesdeInput('submarca')">+ Agregar</button>
+            </div>
           </div>
-          <div class="col-md-3 field-group">
-            <label class="form-label">No. Sección</label>
-            <input type="text" class="form-control" id="numSeccion" name="numSeccion" required>
+
+          <!-- Solo escribir Número de Sección (múltiples permitidas) -->
+          <div class="col-md-7 field-group">
+            <label class="form-label">Número de Sección(es) <span class="text-muted small">(Escribe el número y presiona Enter)</span></label>
+            <div class="multi-input-box" id="boxNumSeccion" onclick="document.getElementById('inputNumSeccion').focus()">
+              <div id="chipsNumSeccion" class="d-flex flex-wrap gap-1"></div>
+              <input type="text" id="inputNumSeccion" placeholder="Ej. 101, 640">
+              <button type="button" class="btn btn-sm btn-outline-primary btn-add-chip" onclick="agregarChipDesdeInput('seccion')">+ Agregar</button>
+            </div>
+            <div id="errorSeccionMsg" class="text-danger small fw-medium mt-1 d-none">
+              La sección que se introdujo no existe en el catálogo.
+            </div>
           </div>
-          <div class="col-md-6 field-group">
-            <label class="form-label">Nombre de la Sección</label>
-            <input type="text" class="form-control" id="nomSeccion" name="nomSeccion" required>
+
+          <!-- Nombre de Sección autocompletado automáticamente -->
+          <div class="col-12 field-group">
+            <label class="form-label">Nombre de la Sección </label>
+            <input type="text" class="form-control" id="nomSeccion" name="nomSeccion" placeholder="Se completará automáticamente al ingresar un Número de sección válido" readonly required>
           </div>
+
           <div class="col-md-6 field-group">
             <label class="form-label">Comprador Responsable</label>
             <input type="text" class="form-control" id="nombreComprador" name="nombreComprador" placeholder="Nombre completo" required>
@@ -430,25 +524,39 @@
               <option value="Gran Desafío">Gran Desafío</option>
             </select>
           </div>
+
+          <!-- Público Dirigido dinámico según sección 640 -->
           <div class="col-md-6 field-group">
             <label class="form-label">Público Dirigido</label>
             <select class="form-select" id="publicoDirigido" name="publicoDirigido" required>
-              <option value="Vendedores">Vendedores</option>
-              <option value="Jefes de Departamento">Jefes de Departamento</option>
-              <option value="Ambos (Vendedores y Jefes)">Ambos (Vendedores y Jefes)</option>
-              <option value="Otros">Otros</option>
+              <option value="Vendedores de todas las secciones de las tiendas participantes">Vendedores de todas las secciones de las tiendas participantes</option>
+              <option value="Jefes de departamento de las tiendas participantes">Jefes de departamento de las tiendas participantes</option>
+              <option value="Vendedores y jefes de departamento de las tiendas participantes">Vendedores y jefes de departamento de las tiendas participantes</option>
+              <option value="BA's de las tiendas participantes">BA's de las tiendas participantes</option>
+              <!-- Opciones exclusivas cuando la sección participante incluye la 640 -->
+              <option value="Gerentes de las tiendas participantes" data-sec640="true" class="d-none" disabled>Gerentes de las tiendas participantes</option>
+              <option value="Directores de las tiendas participantes" data-sec640="true" class="d-none" disabled>Directores de las tiendas participantes</option>
+              <option value="Gerentes y directores de las tiendas participantes" data-sec640="true" class="d-none" disabled>Gerentes y directores de las tiendas participantes</option>
+              <option value="Gerentes, directores y jefes de departamento de las tiendas participantes" data-sec640="true" class="d-none" disabled>Gerentes, directores y jefes de departamento de las tiendas participantes</option>
             </select>
           </div>
+
+          <!-- Todas las combinaciones posibles de Tipo de Incentivo -->
           <div class="col-md-4 field-group">
             <label class="form-label">Tipo de Incentivo</label>
             <select class="form-select" id="tipoIncentivo" name="tipoIncentivo" required>
               <option value="Especie">Especie</option>
               <option value="Efectivo">Efectivo</option>
               <option value="Vale Incentivo">Vale Incentivo</option>
+              <option value="Especie + Efectivo">Especie + Efectivo</option>
+              <option value="Especie + Vale Incentivo">Especie + Vale Incentivo</option>
+              <option value="Efectivo + Vale Incentivo">Efectivo + Vale Incentivo</option>
+              <option value="Especie + Efectivo + Vale Incentivo">Especie + Efectivo + Vale Incentivo</option>
             </select>
           </div>
+
           <div class="col-md-4 field-group">
-            <label class="form-label">Valor Aprox. de Premios ($MXN)</label>
+            <label class="form-label">Valor Total de los Premios ($MXN)</label>
             <input type="number" class="form-control" id="valorPremios" name="valorPremios" required>
           </div>
           <div class="col-md-4 field-group">
@@ -481,11 +589,11 @@
             Guía de ayuda
           </button>
         </div>
-        <p class="text-muted small mb-3">Descarga la plantilla e ingresa los SKUs participantes. El sistema validará la estructura automáticamente.</p>
-        
+        <p class="text-muted small mb-3">Descarga el layout actualizado e ingresa los SKUs participantes. El sistema validará la estructura automáticamente.</p>
+
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <button type="button" onclick="descargarPlantillaSKUs()" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-            Descargar Plantilla SKUs (.xlsx)
+          <button type="button" id="btnDescargarSkus" onclick="descargarPlantillaSKUs()" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+            Descargar Layout SKUs (.xlsx)
           </button>
           <span id="skuSummary" class="badge bg-light text-dark border">Ningún archivo cargado</span>
         </div>
@@ -538,8 +646,8 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <button type="button" onclick="descargarPlantillaAlmacenes()" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-            Descargar Plantilla Metas (.xlsx)
+          <button type="button" id="btnDescargarMetas" onclick="descargarPlantillaAlmacenes()" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+            Descargar Layout Metas (.xlsx)
           </button>
           <span id="almacenSummary" class="badge bg-light text-dark border">Ningún archivo cargado</span>
         </div>
@@ -592,10 +700,22 @@
               <option value="Mayor Cantidad de Unidades Vendidas">Mayor Cantidad de Unidades Vendidas</option>
             </select>
           </div>
+
+          <!-- Mínimo de venta con botón para especificar Piezas o MXN -->
           <div class="col-md-6 field-group">
-            <label class="form-label">Mínimo de Venta Requerido ($MXN o Piezas) (Opcional)</label>
-            <input type="number" class="form-control" id="minimoVenta" placeholder="0">
+            <label class="form-label">Mínimo de Venta Requerido <span class="text-muted font-normal ms-1">(Opcional)</span></label>
+            <div class="input-group">
+              <input type="number" class="form-control" id="minimoVenta" placeholder="0" min="0" step="any">
+              <div class="btn-group unit-toggle-group" role="group" aria-label="Unidad de mínimo de venta">
+                <input type="radio" class="btn-check" name="unidadMinimoVenta" id="unidadPiezas" value="Piezas" autocomplete="off">
+                <label class="btn btn-outline-primary" for="unidadPiezas">Piezas</label>
+
+                <input type="radio" class="btn-check" name="unidadMinimoVenta" id="unidadMXN" value="MXN" autocomplete="off" checked>
+                <label class="btn btn-outline-primary" for="unidadMXN">MXN</label>
+              </div>
+            </div>
           </div>
+
           <div class="col-md-6 field-group">
             <label class="form-label">Periodo de Corte</label>
             <select class="form-select" id="periodoCorte" required>
@@ -614,24 +734,30 @@
         <div class="card-lineamientos mt-4">
           <h6 class="fw-bold mb-3">Lineamientos Oficiales del Programa:</h6>
           <ul class="list-unstyled mb-0">
+            <li>• En incentivos económicos vía nómina, el proveedor deberá cubrir el importe total de premios + IVA.</li>
+            <li>• En incentivos económicos vía nómina, el pago a los ganadores está sujeto a retención de ISR.</li>
+            <li>• En incentivos en especie, el proveedor es responsable del envío de premios a las tiendas ganadoras.</li>
+            <li>• No puede otorgarse incentivos del tipo “tarjetas de vales” o dinero electrónico que no pertenezcan a Liverpool.</li>
+            <li>• Todos los proveedores pueden participar.</li>
+            <li>• No está permitido implementar rifas en los programas de incentivos.</li>
+            <li>• En caso de baja, podrán ser acreedor a su incentivo, si fueron ganadores en el periodo laborado con la compañía.</li>
+            <li>• Los programas de incentivos no son limitativos por tal motivo pueden participar todos los vendedores de la tienda sin importar la sección del  vendedor.</li>
+            <li>• Para el cálculo de resultados se tomaran en cuenta las devoluciones tanto sobre la misma tienda como en otras tiendas.</li>
             <li>• Los ganadores deben ser empleados activos a la fecha de entrega de los premios.</li>
             <li>• En incentivos económicos vía nómina, no participa personal externo.</li>
-            <li>• En incentivos en especie, el proveedor es responsable del envío de los premios a las tiendas ganadoras.</li>
-            <li>• No está permitido implementar rifas en los programas de incentivos.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Footer del Formulario con Branding -->
+      <!-- Footer -->
       <div class="form-footer-bar">
         <div class="footer-brand">
           <div class="footer-brand-title">
             <img src="https://compensaciones-labs-liverpool.github.io/Index/assets/liverpool_typologo.svg" alt="Liverpool Logo" class="footer-logo">
-            <span class="footer-labs-tag"></span>
           </div>
           <span class="footer-copyright">Copyright © 2027 El Puerto de Liverpool. All rights reserved.</span>
         </div>
-        
+
         <button type="submit" id="btnEnviar" class="btn btn-custom">
           Enviar solicitud
         </button>
@@ -640,8 +766,22 @@
   </div>
 
   <!-- Modales de ayuda -->
-  
-  <!-- Modal Ayuda Sección 3 -->
+  <div class="modal fade" id="modalAyudaSec2" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: var(--radius-card);">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="fw-bold">¿Cómo cargar múltiples marcas, submarcas y secciones?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body small text-muted">
+          <p><strong>• Múltiples Marcas y Submarcas (Opcionales):</strong> Escribe un número y presiona <code>Enter</code>, escribe una coma (<code>,</code>) o haz clic en <strong>+ Agregar</strong>. Puedes quitar cualquiera con la <code>×</code>.</p>
+          <p><strong>• No. de Sección y Autocompletado:</strong> Escribe el número de sección (ej. <code>101</code> o <code>640</code>) y presiona <code>Enter</code>. El sistema buscará el nombre en el catálogo y lo llenará automáticamente. Si el número no existe en el catálogo, aparecerá un aviso de error.</p>
+          <p class="mb-0"><strong>• Envío en Excel:</strong> Si agregas varios valores, se unirán con <code>/</code> para enviarse en una sola celda de texto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal fade" id="modalAyudaSec3" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content" style="border-radius: var(--radius-card);">
@@ -651,17 +791,12 @@
         </div>
         <div class="modal-body p-3">
           <p class="small text-muted mb-2">Consulta el PDF interactivo con los lineamientos completos de logística y presupuesto:</p>
-          <iframe 
-            src="https://compensaciones-labs-liverpool.github.io/Index/assets/catalogo_esquema_programas.pdf" 
-            class="pdf-viewer-frame"
-            title="Catálogo de Esquemas de Programas">
-          </iframe>
+          <iframe src="https://compensaciones-labs-liverpool.github.io/Index/assets/catalogo_esquema_programas.pdf" class="pdf-viewer-frame" title="Catálogo de Esquemas de Programas"></iframe>
         </div>
       </div>
     </div>
   </div>
-  
-  <!-- Modal Ayuda Sección 4 -->
+
   <div class="modal fade" id="modalAyudaSec4" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content" style="border-radius: var(--radius-card);">
@@ -672,16 +807,15 @@
         <div class="modal-body text-center">
           <img src="https://compensaciones-labs-liverpool.github.io/Index/assets/tutorial_skus.gif" alt="Tutorial SKUs" class="img-fluid rounded mb-3 border shadow-sm" style="max-height: 200px;">
           <p class="small text-muted text-start mb-0">
-            1. Haz clic en <strong>Descargar Plantilla Oficial de SKUs</strong>.<br>
-            2. Completa la columna <code>SKU</code> con los números a 8 dígitos.<br>
-            3. Arrastra el archivo a la zona delimitada. El sistema validará que los códigos sean numéricos antes de enviar.
+            1. Haz clic en <strong>Descargar Layout SKUs (.xlsx)</strong>.<br>
+            2. Completa los códigos de SKU participantes en la columna de SKUs.<br>
+            3. Arrastra o selecciona el archivo para validar su estructura.
           </p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Ayuda Sección 5 -->
   <div class="modal fade" id="modalAyudaSec5" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content" style="border-radius: var(--radius-card);">
@@ -693,15 +827,14 @@
           <img src="https://compensaciones-labs-liverpool.github.io/Index/assets/tutorial_metas.gif" alt="Tutorial Metas" class="img-fluid rounded mb-3 border shadow-sm" style="max-height: 200px;">
           <p class="small text-muted text-start mb-0">
             • Selecciona el número de meses (1 a 6) que dura el programa.<br>
-            • La plantilla descargable adaptará las columnas automáticamente (<code>Meta_Mes_1</code>, <code>Meta_Mes_2</code>, ..., <code>Meta_Mes_N</code>).<br>
-            • Si una tienda no participa en un mes determinado, escribe <code>0</code>.
+            • El layout descargable se ajustará al número de meses seleccionado.<br>
+            • Si una tienda no participa en un mes determinado, escribe <code>0</code> o marca <code>NO</code>.
           </p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Ayuda Sección 6 -->
   <div class="modal fade" id="modalAyudaSec6" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content" style="border-radius: var(--radius-card);">
@@ -710,81 +843,319 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body small text-muted">
-          <p><strong>• Canal de Venta:</strong> Especifica si la venta contabilización solo en piso de venta (Físico), vía Liverpool.com.mx / App (Virtual) o combinados.</p>
-          <p><strong>• Criterio de Desempate:</strong> Define la regla objetiva en caso de que dos o más colaboradores alcancen exactamente la misma cifra final.</p>
+          <p><strong>• Canal de Venta:</strong> Especifica si la venta contabiliza en piso de venta (Físico), vía Liverpool.com.mx / App (Virtual) o combinados.</p>
+          <p><strong>• Mínimo de Venta:</strong> Indica el umbral mínimo en <strong>Piezas</strong> o <strong>MXN</strong>.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Lógica JavaScript -->
   <script>
     const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/9i8toum62wetrwz9x298ttstqdqvax00";
-    const DRAFT_KEY = "liverpool_form_draft_v3";
+    const DRAFT_KEY = "liverpool_form_draft_v6";
+
+    const URL_LAYOUT_SKUS_GITHUB = "https://compensaciones-labs-liverpool.github.io/Index/assets/layout_skus.xlsx";
+    const URL_LAYOUT_METAS_GITHUB = "https://compensaciones-labs-liverpool.github.io/Index/assets/layout_metas.xlsx";
+
+    const CATALOGO_SECCIONES = {
+      "101": "MUEBLES", "104": "POTTERY BARN", "105": "POTTERY BARN KIDS", "106": "POTTERY BARN TEEN",
+      "107": "WEST ELM", "108": "TAPICERÍA Y PISOS", "110": "VENTANA Y PARED", "111": "COLCHONES",
+      "116": "MUEBLES DE JARDÍN", "121": "TAPETES", "147": "FLORES Y VELAS", "148": "ARTESANIAS",
+      "149": "BOUTIQUE HOGAR", "150": "J.G. DURAND", "152": "NUESTRA CASA", "154": "MESA FINA",
+      "156": "ILUMINACIÓN", "157": "DECORACION HOGAR", "161": "CUADROS Y ESPEJOS", "180": "REG Y COM C/COM D1",
+      "181": "COCINA", "182": "REGALO Y COMPLEMENTOS", "185": "RELOJES DE PARED", "186": "BAÑO",
+      "187": "ROPA DE CAMA", "188": "BLANCOS DE COCINA", "190": "RECAMARA", "191": "ELECTRODOMESTICOS",
+      "193": "LICORES Y GOURMET", "194": "LINEA BLANCA", "195": "DULCERIA", "196": "VINOS Y LICORES",
+      "197": "GOURMET", "198": "CAFETERIA", "199": "DULCERIA Y GOURMET", "200": "RELOJES DE PULSO",
+      "201": "JOYERIA FINA", "202": "JOYERIA", "203": "RELOJES", "204": "JOYERIA Y RELOJES",
+      "205": "JOYERIA DE FANTASIA", "206": "ACCESORIOS DE MODA", "207": "LENTES DE SOL", "208": "LENTES",
+      "209": "BOLSA DE DAMA", "210": "BOLSAS", "211": "EQUIPAJE", "212": "ACCESORIOS DAMA",
+      "213": "PERFUMERIA", "214": "COSMETICOS", "215": "PERFUMERIA Y COSMETICOS", "216": "ARTICULOS DE VIAJE",
+      "217": "ACCESORIOS CABALLERO", "218": "PARAGUAS", "219": "ACCESORIOS DE CABALLERO", "220": "CALZADO DAMA",
+      "221": "CALZADO CABALLERO", "222": "CALZADO INFANTIL", "223": "ZAPATERIA DAMA", "224": "ZAPATERIA CABALLERO",
+      "225": "ZAPATERIA INFANTIL", "226": "ZAPATERIA", "227": "CALZADO DEPORTIVO", "228": "CALZADO",
+      "230": "ROPA DEPORTIVA", "231": "DEPORTES", "232": "CAMPING", "233": "BICICLETAS",
+      "234": "GIMNASIO", "235": "DEPORTES Y CAMPING", "236": "DEPORTES DE EQUIPO", "237": "DEPORTES ACUATICOS",
+      "238": "GOLF", "239": "TENIS", "240": "JUGUETERIA", "241": "VIDEOJUEGOS",
+      "242": "JUGUETES", "243": "VIDEOJUEGOS Y CONSOLAS", "244": "BEBES", "245": "PUERICULTURA",
+      "246": "ROPA DE BEBE", "247": "NIÑOS 8+", "248": "NIÑAS 8+", "249": "ROPA INFANTIL",
+      "250": "CABALLEROS", "251": "TRAJES", "252": "CAMISAS", "253": "PANTALONES",
+      "254": "SUETERES", "255": "CHAMARRAS", "256": "ROPA INTERIOR CABALLERO", "257": "PIJAMAS CABALLERO",
+      "258": "ROPA CASUAL CABALLERO", "259": "ROPA FORMAL CABALLERO", "260": "DAMAS", "261": "BLUSAS",
+      "262": "VESTIDOS", "263": "FALDAS", "264": "PANTALONES DAMA", "265": "SUETERES DAMA",
+      "266": "CHAMARRAS DAMA", "267": "ROPA INTERIOR DAMA", "268": "CORSETERIA", "269": "PIJAMAS DAMA",
+      "270": "JOVENES", "271": "JOVENES DAMAS", "272": "JOVENES CABALLEROS", "273": "MEZCLILLA",
+      "274": "ROPA URBANA", "275": "TRAJES DE BAÑO", "276": "MATERNIDAD", "277": "TALLAS EXTRAS",
+      "278": "ROPA DE DAMA", "279": "ROPA DE CABALLERO", "280": "ELECTRONICA", "281": "TELEVISIONES",
+      "282": "AUDIO", "283": "FOTOGRAFIA", "284": "COMPUTO", "285": "CELULARES",
+      "286": "TABLETS", "287": "ACCESORIOS ELECTRONICA", "288": "ELECTRONICA Y COMPUTO", "289": "HOGAR INTELIGENTE",
+      "290": "LIBROS", "291": "PAPELERIA", "292": "REVISTAS", "293": "DISCOS",
+      "294": "PELICULAS", "295": "LIBRERIA Y PAPELERIA", "296": "ARTE Y MANUALIDADES", "297": "MUSICA",
+      "298": "CINE", "299": "OFICINA", "300": "FERRRTERIA", "301": "FERRETERIA",
+      "302": "JARDINERIA", "303": "AUTOMOTRIZ", "304": "MASCOTAS", "305": "FERRETERIA Y JARDIN",
+      "306": "LIMPIEZA", "307": "SEGURIDAD", "308": "ILUMINACION EXTERIOR", "309": "PINTURAS",
+      "310": "OPTICA", "311": "FARMACIA", "312": "SALUD Y BELLEZA", "313": "CUIDADO PERSONAL",
+      "314": "NUTRICION", "315": "SALUD", "316": "ORTESIA", "317": "DERMOCOSMETICA",
+      "318": "HIGIENE", "319": "BIENESTAR", "320": "SERVICIOS", "321": "SEGUROS",
+      "322": "FINANCIEROS", "323": "VIAJES", "324": "BOLETOS", "325": "INSTALACIONES",
+      "326": "GARANTIAS", "327": "MESAS DE REGALOS", "328": "CREDITO", "329": "OTROS SERVICIOS",
+      "330": "ALIMENTOS", "331": "BEBIDAS", "332": "PANADERIA", "333": "CARNICERIA",
+      "334": "FRUTAS Y VERDURAS", "335": "LACTEOS", "336": "CONGELADOS", "337": "ABARROTES",
+      "338": "ORGANICOS", "339": "TEMPORADA", "340": "NAVIDAD", "341": "HALLOWEEN",
+      "342": "VERANO", "343": "REGRESO A CLASES", "344": "SAN VALENTIN", "345": "DIA DE LAS MADRES",
+      "346": "DIA DEL PADRE", "347": "BUEN FIN", "348": "VENTA NOCTURNA", "349": "GRAN BARATA",
+      "350": "PROMOCIONES", "351": "OUTLET", "352": "LIQUIDACION", "353": "EXCLUSIVOS",
+      "354": "NUEVOS LANZAMIENTOS", "355": "MARCAS PROPIAS", "356": "IMPORTACIONES", "357": "MAYOREO",
+      "358": "INSTITUCIONAL", "359": "CORPORATIVO", "360": "TIENDA EN LINEA", "361": "APP MOVIL",
+      "362": "CLICK AND COLLECT", "363": "MARKETPLACE", "364": "OMNICANAL", "365": "LOGISTICA",
+      "366": "ALMACEN", "367": "DISTRIBUCION", "368": "ENVIO A DOMICILIO", "369": "DEVOLUCIONES",
+      "370": "ATENCION A CLIENTES", "371": "POSTVENTA", "372": "SOPORTE TECNICO", "373": "REPARACIONES",
+      "374": "MANTENIMIENTO", "375": "ASESORIA", "376": "CONSULTORIA", "377": "CAPACITACION",
+      "378": "West Elm León", "379": "EVENTOS", "380": "EXPOSICIONES", "381": "FERIAS",
+      "382": "CONCIERTOS", "383": "CULTURA", "384": "ARTE", "385": "TEATRO",
+      "386": "DANZA", "387": "MUSEOS", "388": "GALERIAS", "389": "LITERATURA",
+      "390": "EDUCACION", "391": "IDIOMAS", "392": "CURSOS", "393": "TALLERES",
+      "394": "SEMINARIOS", "395": "DIPLOMADOS", "396": "POSGRADOS", "397": "INVESTIGACION",
+      "398": "DESARROLLO", "399": "Contact Center Liverpool", "400": "INNOVACION", "401": "TECNOLOGIA",
+      "402": "DIGITAL", "403": "INTELIGENCIA ARTIFICIAL", "404": "BIG DATA", "405": "CLOUD",
+      "406": "CIBERSEGURIDAD", "407": "SOFTWARE", "408": "HARDWARE", "409": "REDES",
+      "410": "TELECOMUNICACIONES", "411": "ROBOTICA", "412": "AUTOMATIZACION", "413": "IOT",
+      "414": "REALIDAD VIRTUAL", "415": "REALIDAD AUMENTADA", "416": "METAVERSO", "417": "BLOCKCHAIN",
+      "418": "CRIPTO", "419": "FINTECH", "420": "BANCA DIGITAL", "421": "PAGOS",
+      "422": "BILLETERA DIGITAL", "423": "REMESAS", "424": "INVERSIONES", "425": "AFORE",
+      "426": "PENSIONES", "427": "SEGUROS VIDA", "428": "SEGUROS AUTO", "429": "SEGUROS GASTOS MEDICOS",
+      "430": "SEGUROS HOGAR", "431": "SEGUROS VIAJE", "432": "SEGUROS EMPRESARIALES", "433": "FIANZAS",
+      "434": "PREVISION", "435": "FUNERARIOS", "436": "CEMETERIOS", "437": "MEMORIAL",
+      "438": "HOMENAJE", "439": "TRIBUTO", "440": "LEGADO", "441": "FUNDACION",
+      "442": "RESPONSABILIDAD SOCIAL", "443": "SUSTENTABILIDAD", "444": "MEDIO AMBIENTE", "445": "RECICLAJE",
+      "446": "ENERGIA LIMPIA", "447": "NIÑOS 8+", "448": "NIÑAS 8+", "449": "COMUNIDAD",
+      "450": "VOLUNTARIADO", "531": "Chico's", "640": "GERENCIA Y DIRECCIÓN", "642": "Servicios care",
+      "756": "West Elm Jardines del Pedregal", "814": "BYD Atizapán", "871": "TENIS",
+      "9002": "Dilisa", "9003": "Liverpool PC", "ADCONES": "ADCONES",
+      "IMPORT_GENERALES": "IMPORT_GENERALES", "ISF": "ISF", "PRES_VISUAL": "PRESENTACION VISUAL",
+      "S24": "S24"
+    };
+
+    const multiValues = {
+      marca: [],
+      submarca: [],
+      seccion: []
+    };
 
     let archivoSKUsCargado = null;
     let archivoAlmacenesCargado = null;
 
-    // Helper para modales de ayuda
     function abrirModalAyuda(modalId) {
       const myModal = new bootstrap.Modal(document.getElementById(modalId));
       myModal.show();
     }
 
-    // Auto-guardado silencioso
+    function obtenerNombreSeccion(codigo) {
+      return CATALOGO_SECCIONES[String(codigo).trim()] || null;
+    }
+
+    function actualizarOpcionesPublicoDirigido() {
+      const incluye640 = multiValues.seccion.some(s => String(s).trim() === "640");
+      const selectPublico = document.getElementById("publicoDirigido");
+      const opciones640 = selectPublico.querySelectorAll('option[data-sec640="true"]');
+
+      opciones640.forEach(opt => {
+        if (incluye640) {
+          opt.classList.remove("d-none");
+          opt.disabled = false;
+        } else {
+          opt.classList.add("d-none");
+          opt.disabled = true;
+          if (selectPublico.value === opt.value) {
+            selectPublico.value = "Vendedores de todas las secciones de las tiendas participantes";
+          }
+        }
+      });
+    }
+
+    function renderChips(tipo) {
+      const container = document.getElementById(
+        tipo === 'marca' ? 'chipsNumMarca' :
+        tipo === 'submarca' ? 'chipsNumSubmarca' : 'chipsNumSeccion'
+      );
+      container.innerHTML = '';
+
+      let hayInvalida = false;
+      const nombresSeccion = [];
+
+      multiValues[tipo].forEach((val, idx) => {
+        const span = document.createElement('span');
+        span.className = 'chip-item';
+
+        if (tipo === 'seccion') {
+          const nombreCat = obtenerNombreSeccion(val);
+          if (!nombreCat) {
+            span.classList.add('chip-error');
+            hayInvalida = true;
+          } else {
+            nombresSeccion.push(nombreCat);
+          }
+        }
+
+        span.innerHTML = `${val} <button type="button" class="chip-remove" aria-label="Eliminar" onclick="eliminarChip('${tipo}', ${idx})">&times;</button>`;
+        container.appendChild(span);
+      });
+
+      if (tipo === 'seccion') {
+        const errMsg = document.getElementById('errorSeccionMsg');
+        const nomSecInput = document.getElementById('nomSeccion');
+
+        if (hayInvalida) {
+          errMsg.classList.remove('d-none');
+        } else {
+          errMsg.classList.add('d-none');
+        }
+
+        nomSecInput.value = nombresSeccion.join(' / ');
+        actualizarOpcionesPublicoDirigido();
+      }
+
+      guardarBorrador();
+    }
+
+    function agregarValorMulti(tipo, rawText) {
+      if (!rawText) return;
+      const partes = String(rawText)
+        .split(/[,;\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      partes.forEach(p => {
+        if (!multiValues[tipo].includes(p)) {
+          multiValues[tipo].push(p);
+        }
+      });
+
+      renderChips(tipo);
+    }
+
+    function agregarChipDesdeInput(tipo) {
+      const inputId = tipo === 'marca' ? 'inputNumMarca' : tipo === 'submarca' ? 'inputNumSubmarca' : 'inputNumSeccion';
+      const input = document.getElementById(inputId);
+      agregarValorMulti(tipo, input.value);
+      input.value = '';
+      input.focus();
+    }
+
+    function eliminarChip(tipo, idx) {
+      multiValues[tipo].splice(idx, 1);
+      renderChips(tipo);
+    }
+
+    ['marca', 'submarca', 'seccion'].forEach(tipo => {
+      const inputId = tipo === 'marca' ? 'inputNumMarca' : tipo === 'submarca' ? 'inputNumSubmarca' : 'inputNumSeccion';
+      const input = document.getElementById(inputId);
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          agregarChipDesdeInput(tipo);
+        } else if (e.key === 'Backspace' && !input.value && multiValues[tipo].length > 0) {
+          multiValues[tipo].pop();
+          renderChips(tipo);
+        }
+      });
+
+      input.addEventListener('input', () => {
+        if (tipo === 'seccion') {
+          const val = input.value.trim();
+          const errMsg = document.getElementById('errorSeccionMsg');
+          if (val && !obtenerNombreSeccion(val) && !val.includes(',')) {
+            errMsg.classList.remove('d-none');
+          } else if (multiValues.seccion.every(s => Boolean(obtenerNombreSeccion(s)))) {
+            errMsg.classList.add('d-none');
+          }
+        }
+      });
+
+      input.addEventListener('blur', () => {
+        if (input.value.trim()) {
+          agregarChipDesdeInput(tipo);
+        }
+      });
+    });
+
     function guardarBorrador() {
-      const datos = {};
-      const inputs = document.querySelectorAll('#incentivosForm input:not([type="file"]), #incentivosForm select, #incentivosForm textarea');
-      
+      const datos = {
+        multiValues: { ...multiValues },
+        unidadMinimoVenta: document.querySelector('input[name="unidadMinimoVenta"]:checked')?.value || 'MXN'
+      };
+      const inputs = document.querySelectorAll('#incentivosForm input:not([type="file"]):not([type="radio"]), #incentivosForm select, #incentivosForm textarea');
       inputs.forEach(input => {
         if (input.id) {
           datos[input.id] = input.value;
         }
       });
-
       localStorage.setItem(DRAFT_KEY, JSON.stringify(datos));
     }
 
-    // Cargar borrador al abrir/actualizar
     function cargarBorrador() {
       const datosGuardados = localStorage.getItem(DRAFT_KEY);
-      if (datosGuardados) {
-        try {
-          const datos = JSON.parse(datosGuardados);
-          let camposRestaurados = 0;
-          
-          Object.keys(datos).forEach(id => {
-            const input = document.getElementById(id);
-            if (input && datos[id] !== undefined && datos[id].trim() !== "") {
-              input.value = datos[id];
-              camposRestaurados++;
-            }
-          });
+      if (!datosGuardados) {
+        actualizarOpcionesPublicoDirigido();
+        return;
+      }
+      try {
+        const datos = JSON.parse(datosGuardados);
+        let camposRestaurados = 0;
 
-          if (camposRestaurados > 0) {
-            const banner = document.getElementById('draftRestoredBanner');
-            if (banner) {
-              banner.classList.remove('d-none');
-              setTimeout(() => {
-                banner.style.opacity = '0';
-                banner.style.transition = 'opacity 0.5s ease';
-                setTimeout(() => banner.classList.add('d-none'), 500);
-              }, 4000);
-            }
+        Object.keys(datos).forEach(id => {
+          if (id === 'multiValues' || id === 'unidadMinimoVenta') return;
+          const input = document.getElementById(id);
+          if (input && datos[id] !== undefined && String(datos[id]).trim() !== "") {
+            input.value = datos[id];
+            camposRestaurados++;
           }
-        } catch(e) {
-          console.error("Error al cargar el borrador", e);
+        });
+
+        if (datos.unidadMinimoVenta) {
+          const radio = document.querySelector(`input[name="unidadMinimoVenta"][value="${datos.unidadMinimoVenta}"]`);
+          if (radio) radio.checked = true;
         }
+
+        if (datos.multiValues) {
+          multiValues.marca = Array.isArray(datos.multiValues.marca) ? datos.multiValues.marca : [];
+          multiValues.submarca = Array.isArray(datos.multiValues.submarca) ? datos.multiValues.submarca : [];
+          multiValues.seccion = Array.isArray(datos.multiValues.seccion) ? datos.multiValues.seccion : [];
+          renderChips('marca');
+          renderChips('submarca');
+          renderChips('seccion');
+        } else {
+          actualizarOpcionesPublicoDirigido();
+        }
+
+        if (datos.publicoDirigido) {
+          const selectPublico = document.getElementById("publicoDirigido");
+          const optElegida = Array.from(selectPublico.options).find(o => o.value === datos.publicoDirigido && !o.disabled);
+          if (optElegida) selectPublico.value = datos.publicoDirigido;
+        }
+
+        if (camposRestaurados > 0) {
+          const banner = document.getElementById('draftRestoredBanner');
+          if (banner) {
+            banner.classList.remove('d-none');
+            setTimeout(() => {
+              banner.style.opacity = '0';
+              banner.style.transition = 'opacity 0.5s ease';
+              setTimeout(() => banner.classList.add('d-none'), 500);
+            }, 4000);
+          }
+        }
+      } catch (e) {
+        console.error("Error al cargar el borrador", e);
       }
     }
 
-    // Drag & Drop Handling
     ['dropZoneSkus', 'dropZoneAlmacenes'].forEach(id => {
       const el = document.getElementById(id);
-      if(!el) return;
+      if (!el) return;
       ['dragenter', 'dragover'].forEach(eName => {
         el.addEventListener(eName, (e) => { e.preventDefault(); el.classList.add('dragover'); });
       });
@@ -795,27 +1166,46 @@
 
     document.getElementById('dropZoneSkus').addEventListener('drop', (e) => {
       const files = e.dataTransfer.files;
-      if(files.length) procesarArchivoSKUs(files[0]);
+      if (files.length) procesarArchivoSKUs(files[0]);
     });
 
     document.getElementById('dropZoneAlmacenes').addEventListener('drop', (e) => {
       const files = e.dataTransfer.files;
-      if(files.length) procesarArchivoAlmacenes(files[0]);
+      if (files.length) procesarArchivoAlmacenes(files[0]);
     });
 
-    // Validar y procesar Excel de SKUs
     function procesarArchivoSKUs(file) {
-      if(!file) return;
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, {type: 'array'});
+          const workbook = XLSX.read(data, { type: 'array' });
           const sheet = workbook.Sheets[workbook.SheetNames[0]];
-          const json = XLSX.utils.sheet_to_json(sheet);
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
 
-          if(!json.length || !('SKU' in json[0])) {
-            alert('El archivo no tiene la columna obligatoria "SKU". Utiliza la plantilla oficial.');
+          let headerRowIdx = -1;
+          let skuColIdx = -1;
+
+          for (let r = 0; r < rows.length; r++) {
+            for (let c = 0; c < rows[r].length; c++) {
+              const cellText = String(rows[r][c]).trim().toLowerCase();
+              if (
+                cellText.includes("sku's participantes") ||
+                cellText.includes("skus participantes") ||
+                cellText === "skus_participantes" ||
+                cellText === "sku"
+              ) {
+                headerRowIdx = r;
+                skuColIdx = c;
+                break;
+              }
+            }
+            if (headerRowIdx !== -1) break;
+          }
+
+          if (headerRowIdx === -1 || skuColIdx === -1) {
+            alert('El archivo no cumple con el layout de SKUs. Utiliza el layout oficial.');
             archivoSKUsCargado = null;
             document.getElementById('excelSkus').value = "";
             document.getElementById('skuSummary').innerText = "Archivo inválido";
@@ -823,29 +1213,57 @@
             return;
           }
 
+          const skusEncontrados = [];
+          for (let r = headerRowIdx + 1; r < rows.length; r++) {
+            const val = String(rows[r][skuColIdx] ?? "").trim();
+            if (val && !val.toLowerCase().includes("todos los skus") && !/^x+$/i.test(val)) {
+              skusEncontrados.push(val);
+            }
+          }
+
           archivoSKUsCargado = file;
-          document.getElementById('skuSummary').innerText = `${json.length} SKUs detectados (${file.name})`;
+          document.getElementById('skuSummary').innerText = `${skusEncontrados.length} SKUs detectados (${file.name})`;
           document.getElementById('skuSummary').className = "badge bg-success text-white";
-        } catch(err) {
-          alert('Error al leer el archivo Excel.');
+        } catch (err) {
+          alert('Error al leer el archivo Excel de SKUs.');
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
-    // Validar y procesar Excel de Almacenes/Metas
     function procesarArchivoAlmacenes(file) {
-      if(!file) return;
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, {type: 'array'});
+          const workbook = XLSX.read(data, { type: 'array' });
           const sheet = workbook.Sheets[workbook.SheetNames[0]];
-          const json = XLSX.utils.sheet_to_json(sheet);
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
 
-          if(!json.length || !('No_Tienda' in json[0])) {
-            alert('El archivo no cumple con el formato. Debe contener al menos la columna "No_Tienda".');
+          let headerRowIdx = -1;
+          let tiendaColIdx = -1;
+
+          for (let r = 0; r < rows.length; r++) {
+            for (let c = 0; c < rows[r].length; c++) {
+              const cellText = String(rows[r][c]).trim().toLowerCase();
+              if (
+                cellText.includes("no. de almacén") ||
+                cellText.includes("no. de almacen") ||
+                cellText === "no_tienda" ||
+                cellText === "almacen" ||
+                cellText === "almacén"
+              ) {
+                headerRowIdx = r;
+                tiendaColIdx = c;
+                break;
+              }
+            }
+            if (headerRowIdx !== -1) break;
+          }
+
+          if (headerRowIdx === -1 || tiendaColIdx === -1) {
+            alert('El archivo no cumple con el layout de Metas. Utiliza el layout oficial.');
             archivoAlmacenesCargado = null;
             document.getElementById('excelAlmacenes').value = "";
             document.getElementById('almacenSummary').innerText = "Archivo inválido";
@@ -853,48 +1271,111 @@
             return;
           }
 
+          let countAlmacenes = 0;
+          for (let r = headerRowIdx + 1; r < rows.length; r++) {
+            const val = String(rows[r][tiendaColIdx] ?? "").trim();
+            if (val) countAlmacenes++;
+          }
+
           archivoAlmacenesCargado = file;
-          document.getElementById('almacenSummary').innerText = `${json.length} Almacenes registrados (${file.name})`;
+          document.getElementById('almacenSummary').innerText = `${countAlmacenes} Almacenes registrados (${file.name})`;
           document.getElementById('almacenSummary').className = "badge bg-success text-white";
-        } catch(err) {
+        } catch (err) {
           alert('Error al leer el archivo de Almacenes.');
         }
       };
       reader.readAsArrayBuffer(file);
     }
 
-    // Generar Plantilla Dinámica de SKUs
-    function descargarPlantillaSKUs() {
-      const ws = XLSX.utils.json_to_sheet([
-        { SKU: "12345678", Descripcion_Opcional: "Producto Ejemplo A" },
-        { SKU: "87654321", Descripcion_Opcional: "Producto Ejemplo B" }
-      ]);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "SKUs");
-      XLSX.writeFile(wb, "Plantilla_Oficial_SKUs.xlsx");
-    }
-
-    // Generar Plantilla Dinámica de Metas de 1 a 6 Meses
-    function descargarPlantillaAlmacenes() {
-      const meses = parseInt(document.getElementById('numMesesMeta').value) || 1;
-      
-      // Crear dinámicamente las columnas según el número de meses seleccionado (1 a 6)
-      const ejemplo = { 
-        No_Tienda: "0001", 
-        Nombre_Almacen: "Liverpool Centro" 
-      };
-
-      for (let i = 1; i <= meses; i++) {
-        ejemplo[`Meta_Mes_${i}`] = 100000 + (i * 20000);
+    async function obtenerWorkbookDesdeGitHub(url) {
+      const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`Error HTTP ${res.status} al descargar ${url}`);
       }
-
-      const ws = XLSX.utils.json_to_sheet([ejemplo]);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Metas");
-      XLSX.writeFile(wb, `Plantilla_Metas_${meses}_Meses.xlsx`);
+      const buffer = await res.arrayBuffer();
+      return XLSX.read(buffer, { type: "array", cellStyles: true });
     }
 
-    // Inicializar eventos al cargar la página
+    function escribirCelda(ws, addr, valor) {
+      if (!ws[addr]) {
+        ws[addr] = { t: "s", v: "" };
+      }
+      ws[addr].v = valor ?? "";
+      ws[addr].t = typeof ws[addr].v === "number" ? "n" : "s";
+    }
+
+    async function descargarPlantillaSKUs() {
+      const btn = document.getElementById("btnDescargarSkus");
+      const textoOriginal = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = "Descargando layout...";
+
+      try {
+        const wb = await obtenerWorkbookDesdeGitHub(URL_LAYOUT_SKUS_GITHUB);
+        XLSX.writeFile(wb, "Layout_SKUs_Liverpool.xlsx");
+      } catch (err) {
+        console.error(err);
+        alert("No se pudo descargar el layout de SKUs desde GitHub. Verifica que el archivo exista y GitHub Pages esté publicado.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = textoOriginal;
+      }
+    }
+
+    async function descargarPlantillaAlmacenes() {
+      const btn = document.getElementById("btnDescargarMetas");
+      const textoOriginal = btn.innerText;
+      const meses = parseInt(document.getElementById("numMesesMeta").value, 10) || 6;
+
+      btn.disabled = true;
+      btn.innerText = "Descargando layout...";
+
+      try {
+        const wb = await obtenerWorkbookDesdeGitHub(URL_LAYOUT_METAS_GITHUB);
+        const ws = wb.Sheets[wb.SheetNames[0]];
+
+        if (ws["!ref"]) {
+          const range = XLSX.utils.decode_range(ws["!ref"]);
+          for (let r = range.s.r; r <= range.e.r; r++) {
+            for (let c = range.s.c; c <= range.e.c; c++) {
+              const addr = XLSX.utils.encode_cell({ r, c });
+              const cell = ws[addr];
+              if (cell && String(cell.v || "").trim().toLowerCase() === "participa") {
+                const startMetaCol = c + 1;
+                for (let m = 1; m <= 6; m++) {
+                  const targetCol = startMetaCol + (m - 1);
+                  const hAddr = XLSX.utils.encode_cell({ r, c: targetCol });
+                  if (m <= meses) {
+                    escribirCelda(ws, hAddr, `Meta_Mes_${m}`);
+                  } else if (ws[hAddr]) {
+                    delete ws[hAddr];
+                  }
+                }
+                for (let rowData = r + 1; rowData <= range.e.r; rowData++) {
+                  for (let m = meses + 1; m <= 6; m++) {
+                    const targetCol = startMetaCol + (m - 1);
+                    const dAddr = XLSX.utils.encode_cell({ r: rowData, c: targetCol });
+                    if (ws[dAddr]) {
+                      delete ws[dAddr];
+                    }
+                  }
+                }
+                break;
+              }
+            }
+          }
+        }
+
+        XLSX.writeFile(wb, `Layout_Metas_${meses}_Meses_Liverpool.xlsx`);
+      } catch (err) {
+        console.error(err);
+        alert("No se pudo descargar el layout de Metas desde GitHub. Verifica que el archivo exista y GitHub Pages esté publicado.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = textoOriginal;
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       cargarBorrador();
 
@@ -905,35 +1386,60 @@
       });
     });
 
-    // Evento Submit enviando Multipart FormData a Make
     document.getElementById("incentivosForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      
-      const form = e.target;
 
+      ['marca', 'submarca', 'seccion'].forEach(tipo => {
+        const inputId = tipo === 'marca' ? 'inputNumMarca' : tipo === 'submarca' ? 'inputNumSubmarca' : 'inputNumSeccion';
+        const input = document.getElementById(inputId);
+        if (input && input.value.trim()) {
+          agregarValorMulti(tipo, input.value);
+          input.value = '';
+        }
+      });
+
+      if (multiValues.seccion.length === 0) {
+        alert("Por favor ingresa al menos un Número de Sección.");
+        document.getElementById("inputNumSeccion").focus();
+        return;
+      }
+
+      const seccionesInvalidas = multiValues.seccion.filter(s => !obtenerNombreSeccion(s));
+      if (seccionesInvalidas.length > 0) {
+        document.getElementById("errorSeccionMsg").classList.remove("d-none");
+        alert(`La sección que se introdujo no existe en el catálogo: ${seccionesInvalidas.join(", ")}`);
+        return;
+      }
+
+      const form = e.target;
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
 
-      const inputSkus = document.getElementById("excelSkus");
-      const inputAlmacenes = document.getElementById("excelAlmacenes");
+      const fileSkus = document.getElementById("excelSkus").files[0] || archivoSKUsCargado;
+      const fileAlmacenes = document.getElementById("excelAlmacenes").files[0] || archivoAlmacenesCargado;
 
-      const fileSkus = inputSkus.files[0] || archivoSKUsCargado;
-      const fileAlmacenes = inputAlmacenes.files[0] || archivoAlmacenesCargado;
-      
       if (!fileSkus || !fileAlmacenes) {
         alert("Por favor sube los dos archivos de Excel requeridos (SKUs y Metas) antes de enviar.");
         return;
       }
-      
+
       const btnEnviar = document.getElementById("btnEnviar");
       btnEnviar.disabled = true;
       btnEnviar.innerText = "Procesando y enviando solicitud...";
 
       try {
-        const formData = new FormData();
+        const numMarcaConcat = multiValues.marca.join(" / ");
+        const numSubmarcaConcat = multiValues.submarca.join(" / ");
+        const numSeccionConcat = multiValues.seccion.join(" / ");
+        const nomSeccionConcat = multiValues.seccion.map(s => obtenerNombreSeccion(s)).join(" / ");
 
+        const minimoValor = document.getElementById("minimoVenta").value.trim();
+        const unidadMinimo = document.querySelector('input[name="unidadMinimoVenta"]:checked')?.value || "MXN";
+        const minimoVentaCampo = minimoValor !== "" ? `${minimoValor} ${unidadMinimo}` : "";
+
+        const formData = new FormData();
         formData.append("idSolicitud", crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
         formData.append("timestamp", new Date().toISOString());
 
@@ -945,11 +1451,13 @@
         formData.append("origenProveedor", document.getElementById("origenProveedor").value);
         formData.append("numProveedor", document.getElementById("numProveedor").value);
         formData.append("nombreProveedor", document.getElementById("nomProveedor").value);
-        formData.append("numMarca", document.getElementById("numMarca").value);
+
+        formData.append("numMarca", numMarcaConcat);
         formData.append("nombreMarca", document.getElementById("nomMarca").value);
-        formData.append("numSubmarca", document.getElementById("numSubmarca").value);
-        formData.append("numSeccion", document.getElementById("numSeccion").value);
-        formData.append("nombreSeccion", document.getElementById("nomSeccion").value);
+        formData.append("numSubmarca", numSubmarcaConcat);
+        formData.append("numSeccion", numSeccionConcat);
+        formData.append("nombreSeccion", nomSeccionConcat);
+
         formData.append("nombreComprador", document.getElementById("nombreComprador").value);
         formData.append("emailComprador", document.getElementById("emailComprador").value);
         formData.append("tipoPrograma", document.getElementById("tipoPrograma").value);
@@ -964,7 +1472,7 @@
         formData.append("canalVenta", document.getElementById("canalVenta").value);
         formData.append("medicionIncentivo", document.getElementById("medicionIncentivo").value);
         formData.append("criterioDesempate", document.getElementById("criterioDesempate").value);
-        formData.append("minimoVenta", document.getElementById("minimoVenta").value);
+        formData.append("minimoVenta", minimoVentaCampo);
         formData.append("periodoCorte", document.getElementById("periodoCorte").value);
         formData.append("requisitosAdicionales", document.getElementById("requisitosAdicionales").value);
 
@@ -979,7 +1487,13 @@
         if (res.ok) {
           alert("¡Solicitud enviada exitosamente!");
           localStorage.removeItem(DRAFT_KEY);
-          document.getElementById("incentivosForm").reset();
+          form.reset();
+          multiValues.marca = [];
+          multiValues.submarca = [];
+          multiValues.seccion = [];
+          renderChips('marca');
+          renderChips('submarca');
+          renderChips('seccion');
           document.getElementById('skuSummary').innerText = "Ningún archivo cargado";
           document.getElementById('skuSummary').className = "badge bg-light text-dark border";
           document.getElementById('almacenSummary').innerText = "Ningún archivo cargado";
