@@ -433,8 +433,8 @@
             </select>
           </div>
           <div class="col-md-3 field-group">
-            <label class="form-label">Número de Proveedor <span class="text-muted font-normal ms-1">(Opcional)</span></label>
-            <input type="text" class="form-control" id="numProveedor" name="numProveedor">
+            <label class="form-label">Número de Proveedor <span class="text-muted font-normal ms-1"></span></label>
+            <input type="text" class="form-control" id="numProveedor" name="numProveedor" placeholder="Ej. 000000" required>
           </div>
           <div class="col-md-5 field-group">
             <label class="form-label">Nombre del Proveedor <span class="text-muted font-normal ms-1">(Opcional)</span></label>
@@ -462,7 +462,7 @@
             <label class="form-label">Número de Submarca(s) <span class="text-muted font-normal ms-1">(Opcional)</span></label>
             <div class="multi-input-box" id="boxNumSubmarca" onclick="document.getElementById('inputNumSubmarca').focus()">
               <div id="chipsNumSubmarca" class="d-flex flex-wrap gap-1"></div>
-              <input type="text" id="inputNumSubmarca" placeholder="Ej. 01, 02">
+              <input type="text" id="inputNumSubmarca" placeholder="Ej. #/#, #/276">
               <button type="button" class="btn btn-sm btn-outline-primary btn-add-chip" onclick="agregarChipDesdeInput('submarca')">+ Agregar</button>
             </div>
           </div>
@@ -710,8 +710,8 @@
                 <input type="radio" class="btn-check" name="unidadMinimoVenta" id="unidadPiezas" value="Piezas" autocomplete="off">
                 <label class="btn btn-outline-primary" for="unidadPiezas">Piezas</label>
 
-                <input type="radio" class="btn-check" name="unidadMinimoVenta" id="unidadMXN" value="MXN" autocomplete="off" checked>
-                <label class="btn btn-outline-primary" for="unidadMXN">MXN</label>
+                <input type="radio" class="btn-check" name="unidadMinimoVenta" id="unidadMXN" value="Venta Neta MXN" autocomplete="off" checked>
+                <label class="btn btn-outline-primary" for="unidadMXN">Venta Neta MXN</label>
               </div>
             </div>
           </div>
@@ -776,7 +776,6 @@
         <div class="modal-body small text-muted">
           <p><strong>• Múltiples Marcas y Submarcas (Opcionales):</strong> Escribe un número y presiona <code>Enter</code>, escribe una coma (<code>,</code>) o haz clic en <strong>+ Agregar</strong>. Puedes quitar cualquiera con la <code>×</code>.</p>
           <p><strong>• No. de Sección y Autocompletado:</strong> Escribe el número de sección (ej. <code>101</code> o <code>640</code>) y presiona <code>Enter</code>. El sistema buscará el nombre en el catálogo y lo llenará automáticamente. Si el número no existe en el catálogo, aparecerá un aviso de error.</p>
-          <p class="mb-0"><strong>• Envío en Excel:</strong> Si agregas varios valores, se unirán con <code>/</code> para enviarse en una sola celda de texto.</p>
         </div>
       </div>
     </div>
